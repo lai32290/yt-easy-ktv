@@ -11,6 +11,7 @@ export const CONFIG = {
   // Quem pode limpar a fila: 'todos' | 'anfitriao' (mesma lógica do SKIP_POLICY).
   CLEAR_POLICY: 'todos',
   KARAOKE_SUFFIX: ' karaokê',
+  LYRICS_SUFFIX: ' lyrics',
   MAX_RESULTS: 12,
   VIDEO_ID_RE: /^[\w-]{11}$/,
   // Parâmetro que marca a aba do player na URL aberta pelo service worker.
@@ -20,7 +21,7 @@ export const CONFIG = {
 // ---- Celular -> extensão (DataChannel do PeerJS) ----
 export const C2E = {
   HELLO: 'hello',   // { nome, pid }   pid = id estável do participante (localStorage)
-  SEARCH: 'search', // { id, q, karaoke? }  karaoke=false desliga o sufixo
+  SEARCH: 'search', // { id, q, filtro? }  filtro = 'karaoke' (padrão) | 'lyrics' | 'nenhum'  (legado: karaoke=false = 'nenhum')
   ADD: 'add',       // { videoId } | { url }, + { proximo: true } = 插播 (entra na frente da fila)
   REMOVE: 'remove', // { itemId }
   SKIP: 'skip',     // { itemId? }  itemId = música que o celular quer pular (pulo repetido/atrasado é ignorado)

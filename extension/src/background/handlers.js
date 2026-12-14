@@ -8,7 +8,7 @@
 //   ensureOffscreen()      -> garante o offscreen document
 //   janelas   { criar(url) -> {tabId, windowId} (abre uma NOVA aba), focar(tabId, windowId) -> boolean,
 //               recarregar?(tabId) -> boolean }
-//   buscar(q, {karaoke}), oembed(videoId)
+//   buscar(q, {filtro}), oembed(videoId)
 //   now(), uuid(), sleep(ms), log(...)
 import {
   CONFIG, C2E, E2C, INT, TARGET, ERR, ERR_TEXT, ACOES_CONTROLE,
@@ -257,7 +257,11 @@ export function criarNucleo(deps) {
         const q = typeof msg.q === 'string' ? msg.q.trim() : '';
         if (!q || q.length > MAX_BUSCA) return erroPara(ERR.MSG_INVALIDA, comId);
         try {
-          const itens = await buscar(q, { karaoke: msg.karaoke !== false });
+          // filtro: 'karaoke' | 'lyrics' | 'nenhum'. Sem filtro (cliente antigo): karaoke=false -> 'nenhum'.
+          const filtro = msg.filtro === 'karaoke' || msg.filtro === 'lyrics' || msg.filtro === 'nenhum'
+            ? msg.filtro
+            : (msg.karaoke === false ? 'nenhum' : 'karaoke');
+          const itens = await buscar(q, { filtro });
           guardarResultados(itens);
           return aConexao(connId, { t: E2C.RESULTS, id, itens });
         } catch (e) {

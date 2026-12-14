@@ -56,10 +56,19 @@ test('buscar: monta a URL com sufixo karaokê e hl=pt-BR', async () => {
   assert.equal(u.searchParams.get('hl'), 'pt-BR');
 });
 
-test('buscar: karaoke=false não acrescenta o sufixo', async () => {
+test('buscar: filtro lyrics acrescenta " lyrics"', async () => {
   let pedida;
   await buscar('evidências', {
-    karaoke: false,
+    filtro: 'lyrics',
+    fetchImpl: async (u) => { pedida = u; return { ok: true, status: 200, text: async () => html }; },
+  });
+  assert.equal(new URL(pedida).searchParams.get('search_query'), 'evidências' + CONFIG.LYRICS_SUFFIX);
+});
+
+test('buscar: filtro nenhum não acrescenta sufixo', async () => {
+  let pedida;
+  await buscar('evidências', {
+    filtro: 'nenhum',
     fetchImpl: async (u) => { pedida = u; return { ok: true, status: 200, text: async () => html }; },
   });
   assert.equal(new URL(pedida).searchParams.get('search_query'), 'evidências');

@@ -140,10 +140,12 @@ export function parseResultsHtml(html, max = CONFIG.MAX_RESULTS) {
   return itens;
 }
 
-export async function buscar(q, { karaoke = true, fetchImpl = fetch } = {}) {
+// filtro: 'karaoke' (padrão) | 'lyrics' | qualquer outro valor (ex.: 'nenhum') = busca pura.
+export async function buscar(q, { filtro = 'karaoke', fetchImpl = fetch } = {}) {
   const consulta = String(q ?? '').trim();
   if (!consulta) throw erro('consulta vazia', 'busca_falhou');
-  const termo = karaoke ? consulta + CONFIG.KARAOKE_SUFFIX : consulta;
+  const sufixo = filtro === 'karaoke' ? CONFIG.KARAOKE_SUFFIX : filtro === 'lyrics' ? CONFIG.LYRICS_SUFFIX : '';
+  const termo = consulta + sufixo;
   const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(termo)}&hl=pt-BR`;
   try {
     const opts = { headers: { 'Accept-Language': 'pt-BR,pt;q=0.9' } };

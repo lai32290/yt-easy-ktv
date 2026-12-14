@@ -96,6 +96,7 @@ input:focus-visible, .btn:focus-visible, .tab:focus-visible, .link-btn:focus-vis
 .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; }
 .search-form { display: flex; flex-direction: column; gap: 10px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--muted); }
 .check input { width: 22px; height: 22px; accent-color: var(--accent); }
 .empty { color: var(--muted); text-align: center; padding: 18px 8px; }

@@ -470,7 +470,7 @@ function buscar() {
   buscaEstado = 'carregando';
   resultados = [];
   renderResultados();
-  const ok = enviar({ t: C2E.SEARCH, id, q, karaoke: $('karaoke-check').checked });
+  const ok = enviar({ t: C2E.SEARCH, id, q, filtro: $('karaoke-check').checked ? 'karaoke' : $('lyrics-check').checked ? 'lyrics' : 'nenhum' });
   if (!ok) { buscaEstado = 'erro'; buscaMsg = 'Sem conexão com o KTV.'; renderResultados(); }
 }
 
@@ -589,9 +589,17 @@ function iniciar() {
   }
   $('app').hidden = false;
 
-  const k = store.get('ktv.karaoke');
-  if (k === '0') $('karaoke-check').checked = false;
-  $('karaoke-check').addEventListener('change', (e) => store.set('ktv.karaoke', e.target.checked ? '1' : '0'));
+  // Filtro da busca: "karaokê" ou "lyrics" (um só) ou nenhum. Migra o ktv.karaoke antigo ('0' = nenhum).
+  const filtroSalvo = store.get('ktv.filtro') ?? (store.get('ktv.karaoke') === '0' ? 'nenhum' : 'karaoke');
+  const chk = { karaoke: $('karaoke-check'), lyrics: $('lyrics-check') };
+  chk.karaoke.checked = filtroSalvo === 'karaoke';
+  chk.lyrics.checked = filtroSalvo === 'lyrics';
+  for (const [nomeFiltro, el] of Object.entries(chk)) {
+    el.addEventListener('change', () => {
+      if (el.checked) for (const [n, outro] of Object.entries(chk)) if (n !== nomeFiltro) outro.checked = false;
+      store.set('ktv.filtro', chk.karaoke.checked ? 'karaoke' : chk.lyrics.checked ? 'lyrics' : 'nenhum');
+    });
+  }
 
   for (const a of ABAS) $('tab-' + a).addEventListener('click', () => mostrarAba(a));
   $('name-form').addEventListener('submit', salvarNome);

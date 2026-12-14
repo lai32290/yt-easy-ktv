@@ -83,10 +83,16 @@
                    aria-label="Buscar música" autocomplete="off" enterkeyhint="search">
             <button type="submit" id="search-btn" data-testid="search-btn" class="btn btn-primary">Buscar</button>
           </div>
-          <label class="check">
-            <input type="checkbox" id="karaoke-check" checked>
-            <span>Adicionar "karaokê" à busca</span>
-          </label>
+          <div class="checks" role="group" aria-label="Filtro da busca">
+            <label class="check">
+              <input type="checkbox" id="karaoke-check" checked>
+              <span>Karaokê</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="lyrics-check">
+              <span>Lyrics</span>
+            </label>
+          </div>
         </form>
         <p id="search-status" class="empty" hidden></p>
         <ul id="results-list" class="list"></ul>

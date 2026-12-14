@@ -33,6 +33,14 @@ test('c) buscar (com /results simulado) e adicionar à fila', { timeout: 120000 
   await cel.page.locator('#karaoke-check').uncheck();
   await cel.buscar('trem bala');
   assert.equal(amb.yt.consultas.at(-1), 'trem bala');
+
+  // Lyrics é exclusivo com karaokê: marcar um desmarca o outro; os dois podem ficar desmarcados.
+  await cel.page.locator('#lyrics-check').check();
+  assert.equal(await cel.page.locator('#karaoke-check').isChecked(), false);
+  await cel.buscar('trem bala');
+  assert.equal(amb.yt.consultas.at(-1), 'trem bala lyrics');
+  await cel.page.locator('#karaoke-check').check();
+  assert.equal(await cel.page.locator('#lyrics-check').isChecked(), false);
 }));
 
 test('c) busca no formato lockupViewModel também lista resultados', { timeout: 120000 }, () => comAmbiente('busca-lockup', async (amb) => {

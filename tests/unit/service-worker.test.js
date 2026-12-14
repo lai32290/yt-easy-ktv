@@ -307,16 +307,18 @@ test('eventos do player só valem vindos da aba KTV', async () => {
   assert.equal(h.comandosTab('play').length, 0);
 });
 
-test('search: results só à conexão que pediu, com id; karaoke repassado', async () => {
+test('search: results só à conexão que pediu, com id; filtro repassado', async () => {
   const chamadas = [];
   const h = montar({ buscar: async (q, o) => { chamadas.push([q, o]); return [{ videoId: V1, titulo: 'A', canal: 'B', duracao: '1:00' }]; } });
   await h.peer('c1', { t: 'search', id: 'r1', q: 'evidências' });
-  await h.peer('c1', { t: 'search', id: 'r2', q: 'x', karaoke: false });
+  await h.peer('c1', { t: 'search', id: 'r2', q: 'x', karaoke: false }); // cliente antigo
+  await h.peer('c1', { t: 'search', id: 'r3', q: 'x', filtro: 'lyrics' });
+  await h.peer('c1', { t: 'search', id: 'r4', q: 'x', filtro: 'nenhum' });
   const rs = h.paraConn('c1');
   assert.equal(rs[0].t, 'results');
   assert.equal(rs[0].id, 'r1');
   assert.equal(rs[0].itens.length, 1);
-  assert.deepEqual(chamadas.map((c) => c[1].karaoke), [true, false]);
+  assert.deepEqual(chamadas.map((c) => c[1].filtro), ['karaoke', 'nenhum', 'lyrics', 'nenhum']);
   assert.equal(h.broadcasts().length, 0);
 });
 
